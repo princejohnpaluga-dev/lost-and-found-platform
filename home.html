@@ -1,0 +1,164 @@
+Bancil pisot
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost &amp; Found - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="page-container">
+
+    <header class="hero-title" id="dashHeader" style="text-align:left;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+
+        <div>
+          <span style="font-weight:800;">Lost &amp; Found</span>
+
+          <span
+            id="welcomeText"
+            style="display:block; margin-top:6px; font-size:16px; color:rgba(89,0,255,.85); font-weight:850;">
+            Welcome
+          </span>
+
+          <div
+            id="subText"
+            style="margin-top:6px; font-size:13px; font-weight:750; color:rgba(11,18,32,.65);">
+            Your dashboard for posting and finding items.
+          </div>
+        </div>
+
+        <nav
+          aria-label="Dashboard navigation"
+          style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+
+          <a class="btn" href="#post" style="padding:10px 16px; font-weight:800;">
+            Post
+          </a>
+
+          <a class="btn" href="#browse" style="padding:10px 16px; font-weight:800;">
+            Browse
+          </a>
+
+        </nav>
+
+      </div>
+    </header>
+
+    <main style="width:100%; max-width:980px; margin:auto;">
+
+      <!-- POST SECTION -->
+      <section class="auth-card" id="post" style="margin-top:14px;">
+
+        <h2 class="auth-title">Post a lost/found item</h2>
+
+        <p class="auth-hint">
+          This demo stores posts in localStorage and shows them in the Browse section.
+        </p>
+
+        <form id="postForm" class="auth-form">
+
+          <div class="field">
+            <span class="label-text">Type</span>
+
+            <select id="itemType" required style="width:100%; padding:12px; border-radius:14px;">
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+            </select>
+
+          </div>
+
+          <div class="field">
+            <span class="label-text">Item name</span>
+            <input id="itemName" type="text" required>
+          </div>
+
+          <div class="field">
+            <span class="label-text">Location</span>
+            <input id="itemLocation" type="text" required>
+          </div>
+
+          <div class="field">
+            <span class="label-text">Description</span>
+
+            <textarea
+              id="itemDesc"
+              rows="4"
+              required
+              style="width:100%; padding:12px; border-radius:14px; resize:vertical;">
+            </textarea>
+
+          </div>
+
+          <div class="field">
+            <span class="label-text">Contact note</span>
+            <input id="itemContact" type="text" required>
+          </div>
+
+          <button class="primary" type="submit">
+            Publish post
+          </button>
+
+          <div id="postStatus" class="status"></div>
+
+        </form>
+
+      </section>
+
+      <!-- BROWSE SECTION -->
+      <section class="auth-card" id="browse" style="margin-top:20px;">
+
+        <h2 class="auth-title">
+          Browse lost/found items
+        </h2>
+
+        <div class="browse-controls">
+
+          <label class="field field--noMargin">
+            <span class="label-text">Search</span>
+            <input id="searchQuery" type="text">
+          </label>
+
+          <label class="field field--noMargin">
+            <span class="label-text">Filter</span>
+
+            <select id="filterType" style="width:100%; padding:12px; border-radius:14px;">
+              <option value="all">All</option>
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+            </select>
+
+          </label>
+
+          <div class="field field--noMargin">
+            <button class="secondary" id="clearBtn" type="button">
+              Clear / Refresh
+            </button>
+          </div>
+
+        </div>
+
+        <div id="itemsGrid" class="items-grid"></div>
+
+      </section>
+
+    </main>
+
+    <footer
+      style="width:100%; max-width:980px; margin:30px auto; text-align:center;">
+
+      Lost and Found ©
+      <span id="year"></span>
+
+    </footer>
+
+  </div>
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>
+Dev-prinz X jaryl
